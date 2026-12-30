@@ -38,8 +38,8 @@ const circles = [
     {
         id: 5,
         name: "玉之けだま（毛玉牛乳）",
-        location: "3日目 東7 01ab",
-        area: "東7ホール",
+        location: "3日目 東1 ア01ab",
+        area: "東1ホール",
         priority: "A",
         menuUrl: "images/menu/C109_tamanokedama.jpg",
         profileUrl: "https://x.com/kedamaa"

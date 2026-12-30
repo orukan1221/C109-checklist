@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>C109巡回リスト</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- PWA設定 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#263b59">
+</head>
+
+<body>
+
+    <h1>C109巡回リスト</h1>
+    <p>サークル巡回用チェックリスト</p>
+
+    <!-- 巡回の進捗 -->
+    <section class="progress-area">
+        <h2>巡回進捗</h2>
+        <p id="progress-text">0 / 0 件購入済み</p>
+        <progress id="progress-bar" value="0" max="100"></progress>
+    </section>
+
+    <!-- 検索・絞り込み -->
+    <section class="filter-area">
+        <h2>検索・絞り込み</h2>
+
+        <label for="search-input">サークル名</label>
+        <input
+            type="text"
+            id="search-input"
+            placeholder="サークル名を入力"
+        >
+
+        <label for="area-filter">場所</label>
+        <select id="area-filter">
+            <option value="all">すべての場所</option>
+        </select>
+
+        <label for="priority-filter">優先度</label>
+        <select id="priority-filter">
+            <option value="all">すべて</option>
+            <option value="S">S（最優先）</option>
+            <option value="A">A（優先）</option>
+            <option value="B">B（行けなくてもよい）</option>
+            <option value="未設定">未設定</option>
+            <option value="sa">S・A：優先度の高いサークル</option>
+        </select>
+
+        <label for="status-filter">購入状況</label>
+        <select id="status-filter">
+            <option value="all">すべて</option>
+            <option value="unpaid">未購入</option>
+            <option value="paid">購入済み</option>
+        </select>
+    </section>
+
+
+
+   
+
+
+<!-- 会場マップ -->
+<section class="map-area">
+
+    <h2>会場マップ</h2>
+
+    <label for="map-select">ホールを選択</label>
+
+    <select id="map-select">
+        <option value="east7">東7ホール</option>
+        <option value="east123">東123ホール</option>
+        <option value="south12">南12ホール</option>
+        <option value="west12">西12ホール</option>
+    </select>
+
+    <!-- PDF表示エリア -->
+    <div class="map-canvas-wrap">
+        <canvas id="map-canvas"></canvas>
+        <div id="map-marker" class="map-marker"></div>
+    </div>
+
+    <p id="map-coordinate">
+        地図をタップすると位置を取得できます。
+    </p>
+    <!-- 地図の位置を数値で微調整する欄 -->
+<div class="map-controls">
+
+    <h3>丸印の位置を調整</h3>
+
+    <p>
+        地図をタップして位置を登録した後、
+        数値を変更して微調整できます。
+    </p>
+
+    <label for="map-x">横の位置（X：0～100）</label>
+    <input
+        type="number"
+        id="map-x"
+        min="0"
+        max="100"
+        step="0.1"
+        placeholder="例：45.5"
+    >
+
+    <label for="map-y">縦の位置（Y：0～100）</label>
+    <input
+        type="number"
+        id="map-y"
+        min="0"
+        max="100"
+        step="0.1"
+        placeholder="例：32.5"
+    >
+
+    <button type="button" id="map-position-save">
+        位置を反映・保存
+    </button>
+
+</div>
+
+    <!-- PDFを直接開くリンク -->
+    <p>
+        <a
+            id="map-open-link"
+            href="images/map/C109Map_e7_B4.pdf"
+            target="_blank"
+            rel="noopener noreferrer">
+            PDFを別画面で開く
+        </a>
+    </p>
+
+</section>
+
+
+
+    <!-- サークル一覧 -->
+    <main id="circle-list"></main>
+
+    <!-- JavaScript -->
+    <script src="circles.js"></script>
+    <script src="script.js"></script>
+    <script type="module" src="pdf-viewer.js"></script>
+
+    <!-- オフライン対応 -->
+    <script>
+        if ("serviceWorker" in navigator) {
+            window.addEventListener("load", () => {
+                navigator.serviceWorker.register("./service-worker.js")
+                    .then(() => {
+                        console.log("オフライン対応の準備ができました");
+                    })
+                    .catch(error => {
+                        console.error("登録に失敗しました", error);
+                    });
+            });
+        }
+    </script>
+
+</body>
+</html>

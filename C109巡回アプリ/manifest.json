@@ -1,0 +1,11 @@
+
+{
+    "name": "C109巡回リスト",
+    "short_name": "巡回リスト",
+    "description": "イベント用サークル巡回チェックリスト",
+    "start_url": "./index.html",
+    "display": "standalone",
+    "background_color": "#f3f5f8",
+    "theme_color": "#263b59",
+    "orientation": "portrait"
+}
